@@ -1,5 +1,3 @@
-# Mapspec Configuration Documentation
-
 ## Layers
 The layers config tells Gisida how to generate Mabox layers and is an array of key:value where the key is the layer `id` and the value is the actual config.
 
