@@ -106,17 +106,61 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 
 ##### aggregate.timeseries.submission-date-field
 
-### feature-detail
+## detail-view
+The `DetailView` is a sidebar component which can be populated by basic information from the joined data of a feature which has been clicked using a unique identifier (`detail-view.UID`). To parse raw data into human readable formats, 
 
-#### feature-detail.UID
+#### detail-view.UID
+**(Required)**
+The property on the MapBox feature (`feature.properties`) which acts as a unique identifier.
 
-#### feature-detail.title
+#### detail-view.title
+**(Required)** `object` This populates the title element of the detail view component and uses a modular data parsing schema: `spec`.
+`title.prop` The property for the title.
+`title.mustache` (Optional) The mustache string to be used to parse title.prop.
 
-#### feature-detail.basic-info
+#### detail-view.sub-title
+`object` This populates the sub-title element of the detail view component and uses a modular data parsing schema: `spec`.
+`title.prop` (Required) The property for the title.
+`title.mustache` The mustache string to be used to parse sub-title.prop.
 
-##### feature-detail.basic-info.value
+#### detail-view.basic-info
+`array (of objects)` The list of items to populate basic information from joined / feature data.
 
-##### feature-detail.basic-info.icon
+##### detail-view.basic-info.value
+`object` (Required) The text or HTML to be rendered in each `<li>` of the basic-info list using the modular data parsing schema: `spec`.
+`value.prop`  Can be a string or an array of properties with nested parsing options.
+`value.prop[string]` The single property to check for a given value without parsing.
+`value.prop[array]` A list of `value.prop`s (can be strings or parsing objects) which will be iterated over. If `value.join` is undefined, the first truthy property value will be used, otherwise a the whole list will be returned as a string.
+`value.join` The string by which to join an array of value properties.
+`value.mustache` The mustache string to be used to parse the `value.prop`;
+
+**Example** 
+```
+var datum = {
+  'Site name': 'Bandiradley',
+  'Type of site': 'Health Post',
+};
+var detailView = {
+  ...
+  'basic-info': [{
+    'prop': 'Site name'
+  }, {
+    'prop': 'Site name',
+    'mustache': 'Name: {{Site name}}'
+  }, {
+    'prop': ['name', 'Site name'],
+  }, {
+    'prop': ['Site name', Type of site'],
+    'join': ' - '
+  }]
+};
+```
+* Bandiradley
+* Name: Bandiradley
+* Bandiradley
+* Bandiradley - Health Post
+
+##### detail-view.basic-info.icon
 `string`
 
 `object`
