@@ -113,6 +113,66 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 
 #### aggregate.timeseries.submission-date-field
 
+## parse-data
+A configuration object mapping out how to handle certain layer data using data values as keys to reference simple replacements or parsing options for ONA.io `select-multiple` questions. The original data is stored on the returned parsed datum object as `unparsedDatum`.
+
+```
+/* Raw Data */
+var data = [{
+  'Type of site': 'Hospital',
+  'Services': 'OTP'
+}, {
+  'Type of site': 'hospital',
+  'Services': 'MCH TSP'
+}, {
+  'Type of site': 'Health post',
+  'Services': 'MCH Other',
+  'Other Services': 'Nutrition Counseling'
+}];
+
+/* Data Parse Config */
+var dataParse = {
+  'Type of site': {
+    'key': {
+      'hospital': 'Hospital',
+      'Health post': 'Health Post'
+    }
+  }
+  'Services': {
+    'key': {
+      'MCH': 'Maternal and Child Health',
+      'OTP': 'Outpatient Therapeutic Program',
+    },
+    'type': 'multiple',
+    'split': ' ',
+    'join': ', ',
+    'other-prop': 'Other Services',
+    'other-value': 'Other'
+  }
+}
+
+/* Parsed Data */
+[{
+  'Type of site': 'Hospital',
+  'Services': 'Outpatient Therapeutic Program'
+}, {
+  'Type of site': 'Hospital',
+  'Services': 'Maternal and Child Health, TSP'
+}, {
+  'Type of site': 'Health post',
+  'Services': 'Maternal and Child Health, Nutrition Counseling'
+}]
+```
+### parse-data.key
+
+### parse-data.type
+
+### parse-data.other-prop
+
+### parse-data.other-value
+
+
+
 ## detail-view
 The `DetailView` is a sidebar component which can be populated by basic information from the joined layer data and the feature which has been clicked (joining via unique identifier `detail-view.UID`). To parse raw data into human readable formats, use the parsing schema for `title`, `sub-title`, and `basic-info[value|alt]` properties.
 
