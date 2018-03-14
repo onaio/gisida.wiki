@@ -1,3 +1,9 @@
+**Contents**
+* [Source](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#source)
+* [Detail View](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#detail-view)
+
+**Intro**
+
 The layers config tells Gisida how to generate Mabox layers and is an array of key:value where the key is the layer `id` and the value is the actual config.
 
 ```
