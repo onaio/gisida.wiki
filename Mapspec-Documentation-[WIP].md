@@ -107,35 +107,48 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ##### aggregate.timeseries.submission-date-field
 
 ## detail-view
-The `DetailView` is a sidebar component which can be populated by basic information from the joined data of a feature which has been clicked using a unique identifier (`detail-view.UID`). To parse raw data into human readable formats, 
+The `DetailView` is a sidebar component which can be populated by basic information from the joined layer data and the feature which has been clicked (joining via unique identifier `detail-view.UID`). To parse raw data into human readable formats, use the parsing schema for `title`, `sub-title`, and `basic-info[value|alt]` properties.
+
+```
+/* Parsing Schema Spec */
+var spec = {
+
+  prop: (string|array),
+  // Required, array contains strings or nested spec objects.
+  // string - The single property to check for a given value without parsing.
+  // array  - A list of specs which will be iterated over.
+              If spec.join is undefined, the first truthy property value will be used,
+              otherwise a the whole list will be returned as a string.
+
+
+  mustache: (string),
+  // Optional, Mustache renders this string with spec.prop (may include HTML)
+
+  join: (string),
+  // Optional, The string by which to join an array of spec.prop(s) for stringifying
+
+}
+```
+
 
 #### detail-view.UID
 **(Required)**
 The property on the MapBox feature (`feature.properties`) which acts as a unique identifier.
 
 #### detail-view.title
-**(Required)** `object` This populates the title element of the detail view component and uses a modular data parsing schema: `spec`.
-`title.prop` The property for the title.
-`title.mustache` (Optional) The mustache string to be used to parse title.prop.
+**(Required)** `object` This populates the title element of the detail view component using the parsing spec.
 
 #### detail-view.sub-title
-`object` This populates the sub-title element of the detail view component and uses a modular data parsing schema: `spec`.
-`title.prop` (Required) The property for the title.
-`title.mustache` The mustache string to be used to parse sub-title.prop.
+`object` This populates the sub-title element of the detail view component using the parsing spec.
 
 #### detail-view.basic-info
 `array (of objects)` The list of items to populate basic information from joined / feature data.
 
 ##### detail-view.basic-info.value
-`object` (Required) The text or HTML to be rendered in each `<li>` of the basic-info list using the modular data parsing schema: `spec`.
-`value.prop`  Can be a string or an array of properties with nested parsing options.
-`value.prop[string]` The single property to check for a given value without parsing.
-`value.prop[array]` A list of `value.prop`s (can be strings or parsing objects) which will be iterated over. If `value.join` is undefined, the first truthy property value will be used, otherwise a the whole list will be returned as a string.
-`value.join` The string by which to join an array of value properties.
-`value.mustache` The mustache string to be used to parse the `value.prop`;
+`object` (Required) The text or HTML to be rendered in each `<li>` of the basic-info list using the parsing spec.
 
-**Example** 
 ```
+/* Examples */
 var datum = {
   'Site name': 'Bandiradley',
   'Type of site': 'Health Post',
@@ -143,17 +156,27 @@ var datum = {
 var detailView = {
   ...
   'basic-info': [{
-    'prop': 'Site name'
+    'value': 'Site name',
+    ...
   }, {
-    'prop': 'Site name',
-    'mustache': 'Name: {{Site name}}'
+    'value': { 
+      'prop': 'Site name',
+      'mustache': 'Name: {{Site name}}'
+    },
+    ...
   }, {
-    'prop': ['name', 'Site name'],
+    'value': { 
+      'prop': ['name', 'Site name'],
   }, {
-    'prop': ['Site name', Type of site'],
-    'join': ' - '
+    'value': { 
+      'prop': ['Site name', Type of site'],
+      'join': ' - '
+    },
+    ...
   }]
 };
+
+/* Renders As: */
 ```
 * Bandiradley
 * Name: Bandiradley
@@ -161,11 +184,68 @@ var detailView = {
 * Bandiradley - Health Post
 
 ##### detail-view.basic-info.icon
-`string`
+`string|object` Determines which glyphicon symbol to use as a list item bullet.
 
-`object`
+`string` - This should be a [symbol from glyphicon](https://glyphicons.bootstrapcheatsheets.com/) formatted so it does not include "glyphicon-"
+
+`object` - An options object allows for conditional formatting using the value of icon.prop.
+
+```
+/* Icon Options */
+var iconOptions = {
+  prop: (string),
+  // Required, property/value to conditionally determine icon options
+
+  [feature.properties[icon.prop]]: {
+  // Required per condition
+
+    glyph: (string), // Required, the glyphicon string to use
+    color: (string), // An HTML color string to use to color the icon
+    alt: (string|spec) // A string or parse spec for alt under this condition,
+                       // if defined this will overwrite the detail item alt
+  }
+}
+
+/* Examples */
+var datum = {
+  'Site name': 'Bandiradley',
+  'Type of site': 'Health Post',
+};
+var detailView = {
+  ...
+  'basic-info': [{
+    ...
+    'icon': 'arrow-right'
+  }, {
+    ...
+    'icon': {
+      'prop': 'Type of site',
+      'default' 'minus', // not yet implemented
+      'Health Post': {
+        glyph: 'home',
+        alt: 'Health Post',
+      },
+      'Hospital': {
+        glyph: 'plus',
+        color: '#FF0000',
+        alt: {
+          prop: 'Site name',
+          mustache: 'Hospital: {{Site name}}'
+        },
+      },
+      'Chemist': 'plus-sign',
+    }
+  }]
+};
+
+```
 
 ##### feature-detail.basic-info.alt
+`string|object` Used for Alt and Title html properties for tooltip content.
+
+`string` - A simple text value
+
+`object` - A parsing spec object to dynamically generate text
 
 ### labels
 
