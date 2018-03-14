@@ -1,5 +1,6 @@
 **Contents**
 * [Source](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#source)
+* [Parse Data](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#parse-data)
 * [Detail View](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#detail-view)
 
 **Intro**
