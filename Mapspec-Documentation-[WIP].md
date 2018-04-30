@@ -178,6 +178,19 @@ var dataParse = {
 The `DetailView` is a sidebar component which can be populated by basic information from the joined layer data and the feature which has been clicked (joining via unique identifier `detail-view.UID`). To parse raw data into human readable formats, use the parsing schema for `title`, `sub-title`, and `basic-info[value|alt]` properties.
 
 ```
+/* Detail View Schema */
+var detail-view = {
+  UID: "",
+  title: (string|spec),
+  sub-title: (string|spec),
+  basic-info: [{
+    value: (string|spec),
+    icon: (string|iconOption),
+    alt: (string|spec),
+  }]
+};
+
+
 /* Parsing Schema Spec */
 var spec = {
 
@@ -200,20 +213,20 @@ var spec = {
 
 
 ### detail-view.UID
-**(Required)**
+**(Required)** `string` 
 The property on the MapBox feature (`feature.properties`) which acts as a unique identifier.
 
 ### detail-view.title
-**(Required)** `object` This populates the title element of the detail view component using the parsing spec.
+**(Required)** `string|spec` This populates the title element of the detail view component using the parsing spec.
 
 ### detail-view.sub-title
-`object` This populates the sub-title element of the detail view component using the parsing spec.
+`string|spec` This populates the sub-title element of the detail view component using the parsing spec.
 
 ### detail-view.basic-info
-`array (of objects)` The list of items to populate basic information from joined / feature data.
+`[spec]` The list of items to populate basic information from joined / feature data.
 
 #### detail-view.basic-info.value
-`object` (Required) The text or HTML to be rendered in each `<li>` of the basic-info list using the parsing spec.
+`string|spec` (Required) The text or HTML to be rendered in each `<li>` of the basic-info list using the parsing spec.
 
 ```
 /* Examples */
@@ -252,7 +265,7 @@ var detailView = {
 * Bandiradley - Health Post
 
 #### detail-view.basic-info.icon
-`string|object` Determines which glyphicon symbol to use as a list item bullet.
+`string|spec` Determines which glyphicon symbol to use as a list item bullet.
 
 `string` - This should be a [symbol from glyphicon](https://glyphicons.bootstrapcheatsheets.com/) formatted so it does not include "glyphicon-"
 
@@ -309,7 +322,7 @@ var detailView = {
 ```
 
 #### feature-detail.basic-info.alt
-`string|object` Used for Alt and Title html properties for tooltip content.
+`string|spec` Used for Alt and Title html properties for tooltip content.
 
 `string` - A simple text value
 
