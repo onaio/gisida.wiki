@@ -25,6 +25,12 @@ The layers config tells Gisida how to generate Mabox layers and is an array of k
 ## type
 `string (line|fill|circle|symbol)` - The type of mabox to be generated. (todo - link mapbox layer specs)
 
+#### is-radius-distance
+`boolean` - For circle layers only, setting to true will handle circle radii as distances rather than data visualization encoding. (Defaults to false)
+
+#### radius-unit
+`string (m|km)` - For distance circles only, the length unit of the distance data so that gisida can convert to meters. (To do: add conversions for `mi|ft`)
+
 ## source
 `object` - The configuration specifying what data to use in the layer.
 
@@ -77,7 +83,7 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 `string (for vector layers only)` - The layer URL of the tileset hosted on Mapbox.
 
 ## property
-`string`
+`string`- The column name of the data to be rendered by the layer
 
 ## properties
 `array (of strings)`
