@@ -98,7 +98,7 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 
 ### categories.label
 
-## agregate
+## aggregate
 
 ### aggregate.type
 
