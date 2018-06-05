@@ -1,7 +1,6 @@
 **Contents**
 * [Label](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#label)
 * [Type](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#type)
-** [Test]
 * [Source](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#source)
 * [Property](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#property)
 * [Properties](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#properties)
