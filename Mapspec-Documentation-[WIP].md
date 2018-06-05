@@ -2,8 +2,18 @@
 * [Label](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#label)
 * [Type](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#type)
 * [Source](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#source)
+* [Property](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#property)
+* [Properties](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#properties)
+* [Categories](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#categories)
+* [Aggregate](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#aggregate)
 * [Parse Data](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#parse-data)
 * [Detail View](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#detail-view)
+* [Labels](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#labels)
+* [Merge Locations](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#merge-locations)
+* [No Outline](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#no-outline)
+* [Charts](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#charts)
+* [Visible](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#visible)
+* [Credit](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#credit)
 
 **Intro**
 
