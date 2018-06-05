@@ -234,12 +234,16 @@ var dataParse = {
 }]
 ```
 ### parse-data.key
+`object (of strings)` - 
 
 ### parse-data.type
+`string (single|multiple)` - 
 
 ### parse-data.other-prop
+`string` - 
 
 ### parse-data.other-value
+`string` - 
 
 
 
@@ -400,25 +404,34 @@ var detailView = {
 ## labels
 
 ### labels.data
+`string (.csv file)` - 
 
 ### labels.label
+`string` - 
 
 ### labels.join
+`array (of strings)` - 
 
 ### labels.coordinates
+`array (of strings)` - 
 
 ### labels.minZoom
+`integer` - 
 
 ### labels.height
+`integer` - 
 
 ### labels.width
+`integer` - 
 
 ### labels.offset
+`array (of integers)` - 
 
 ## merge-locations
 `boolean`
 
 ## no-outline
+`boolean`
 
 ## charts
 `boolean`
