@@ -147,6 +147,15 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 [[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## categories
 
+```
+"categories": {
+     "breaks": "no",
+     "color": ["#FFDC00", "#FF851B", "#FF4136"],
+     "limit": [0.1, 0.149, 1],
+     "label": ["Low", "Moderate", "Severe"]
+   }
+```
+
 ### categories.breaks
 `string (yes|no)` - 
 
@@ -161,6 +170,23 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 
 [[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## aggregate
+
+```
+"aggregate": {
+     "type": "sum",
+     "filter-values": ["1"],
+     "min": 10,
+     "filter": "Partner",
+     "sub-filter": "Sub_Partner",
+     "accepted-filter-values": ["BRCiS", "SCOPE", "UNFAO"],
+     "accepted-sub-filter-values": ["UNICEF"],
+     "group-by": "district_id",
+     "timeseries": {
+       "type": "cumulative",
+       "field": "period"
+     }
+   }
+```
 
 ### aggregate.type
 `string` - 
@@ -413,6 +439,19 @@ var detailView = {
 [[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## labels
 
+```
+"labels": {
+     "data": "data/som_region_labels.csv",
+     "label": "<b> {{percent_displaced}}% </b> <br> of {{population}}",
+     "join": ["osm_id", "region_id"],
+     "coordinates": ["longitude", "latitude"],
+     "minzoom": 4.5,
+     "height": 30,
+     "width": 30,
+     "offset": [-15, -5]
+   }
+```
+
 ### labels.data
 `string (.csv file)` - 
 
@@ -441,8 +480,16 @@ var detailView = {
 ## merge-locations
 `boolean` - 
 
+```
+"merge-locations": true
+```
+
 ## no-outline
 `boolean` - 
+
+```
+"no-outline": true
+```
 
 ## charts
 `boolean` - 
@@ -450,5 +497,13 @@ var detailView = {
 ## visible
 `boolean` - 
 
+```
+"visible": false
+```
+
 ## credit
 `string` - 
+
+```
+"credit": "Internal Displacements (1 Jan to 31 December 2017)<br> Updated: March 16th, 2018"
+```
