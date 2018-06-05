@@ -428,16 +428,16 @@ var detailView = {
 `array (of integers)` - 
 
 ## merge-locations
-`boolean`
+`boolean` - 
 
 ## no-outline
-`boolean`
+`boolean` - 
 
 ## charts
-`boolean`
+`boolean` - 
 
 ## visible
-`boolean`
+`boolean` - 
 
 ## credit
-`string`
+`string` - 
