@@ -142,32 +142,44 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ## categories
 
 ### categories.breaks
+`string (yes|no)` - 
 
 ### categories.color
+`string|array (of strings)` - 
 
 ### categories.limit
+`array (of integers)` - 
 
 ### categories.label
+`array (of strings)` - 
 
 ## aggregate
 
 ### aggregate.type
+`string` - 
 
 ### aggregate.filter
+`string` - 
 
 ### aggregate.sub-filter
+`string` - 
 
 ### aggregate.accepted-filter-values
+`array (of strings)` - 
 
 ### aggregate.accepted-sub-filter-values
+`array (of strings)` - 
 
 ### aggregate.filter-label
+`array (of strings)` - 
 
 ### aggregate.timeseries
 
 #### aggregate.timeseries.type
+`string` - 
 
 #### aggregate.timeseries.field
+`string` - 
 
 #### aggregate.timeseries.submission-date-field
 
