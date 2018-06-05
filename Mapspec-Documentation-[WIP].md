@@ -159,14 +159,30 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ### categories.breaks
 `string (yes|no)` - 
 
+```
+"breaks": "no"
+```
+
 ### categories.color
 `string|array (of strings)` - 
+
+```
+"color": ["#FFDC00", "#FF851B", "#FF4136"]
+```
 
 ### categories.limit
 `array (of integers)` - 
 
+```
+"limit": [0.1, 0.149, 1]
+```
+
 ### categories.label
 `array (of strings)` - 
+
+```
+"label": ["Low", "Moderate", "Severe"]
+```
 
 [[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## aggregate
@@ -191,28 +207,68 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ### aggregate.type
 `string` - 
 
+```
+"type": "sum"
+```
+
 ### aggregate.filter
 `string` - 
+
+```
+"filter": "Partner"
+```
 
 ### aggregate.sub-filter
 `string` - 
 
+```
+"sub-filter": "Sub_Partner"
+```
+
 ### aggregate.accepted-filter-values
 `array (of strings)` - 
+
+```
+"accepted-filter-values": ["BRCiS", "SCOPE", "UNFAO"]
+```
 
 ### aggregate.accepted-sub-filter-values
 `array (of strings)` - 
 
+```
+"accepted-sub-filter-values": ["UNICEF"]
+```
+
 ### aggregate.filter-label
 `array (of strings)` - 
 
+```
+"filter-label": ['', 'Type of Site', 'Location']
+```
+
 ### aggregate.timeseries
+`object (of strings)` - 
+
+```
+"timeseries": {
+       "type": "cumulative",
+       "field": "period"
+     }
+```
 
 #### aggregate.timeseries.type
 `string` - 
 
+```
+"type": "cumulative"
+```
+
 #### aggregate.timeseries.field
 `string` - 
+
+```
+"field": "period"
+```
 
 #### aggregate.timeseries.submission-date-field
 
@@ -455,26 +511,58 @@ var detailView = {
 ### labels.data
 `string (.csv file)` - 
 
+```
+"data": "data/som_region_labels.csv
+```
+
 ### labels.label
 `string` - 
+
+```
+"label": "<b> {{percent_displaced}}% </b> <br> of {{population}}"
+```
 
 ### labels.join
 `array (of strings)` - 
 
+```
+"join": ["osm_id", "region_id"]
+```
+
 ### labels.coordinates
 `array (of strings)` - 
+
+```
+"coordinates": ["longitude", "latitude"]
+```
 
 ### labels.minZoom
 `integer` - 
 
+```
+"minzoom": 4.5
+```
+
 ### labels.height
 `integer` - 
+
+```
+"height": 30
+```
 
 ### labels.width
 `integer` - 
 
+```
+"width": 30
+```
+
 ### labels.offset
 `array (of integers)` - 
+
+```
+"offset": [-15, -5]
+```
 
 [[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## merge-locations
