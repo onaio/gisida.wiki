@@ -64,6 +64,7 @@ The layers config tells Gisida how to generate Mabox layers and is an array of k
 }
 ```
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D)
 ## label
 `string` - The text displayed in the layer selector and map legends.
 ```
