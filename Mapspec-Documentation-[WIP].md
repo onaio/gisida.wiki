@@ -74,6 +74,7 @@ The layers config tells Gisida how to generate Mabox layers and is an array of k
 }
 ```
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## type
 `string (line|fill|circle|symbol)` - The type of mabox to be generated. (todo - link mapbox layer specs)
 
@@ -83,6 +84,7 @@ The layers config tells Gisida how to generate Mabox layers and is an array of k
 #### radius-unit
 `string (m|km)` - For distance circles only, the length unit of the distance data so that gisida can convert to meters. (To do: add conversions for `mi|ft`)
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## source
 `object` - The configuration specifying what data to use in the layer.
 
@@ -134,12 +136,15 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ### source.url
 `string (for vector layers only)` - The layer URL of the tileset hosted on Mapbox.
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## property
 `string`- The column name of the data to be rendered by the layer
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## properties
 `array (of strings)`
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## categories
 
 ### categories.breaks
@@ -154,6 +159,7 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ### categories.label
 `array (of strings)` - 
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## aggregate
 
 ### aggregate.type
@@ -184,6 +190,7 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 
 #### aggregate.timeseries.submission-date-field
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## parse-data
 A configuration object mapping out how to handle certain layer data using data values as keys to reference simple replacements or parsing options for ONA.io `select-multiple` questions. The original data is stored on the returned parsed datum object as `unparsedDatum`.
 
@@ -248,6 +255,7 @@ var dataParse = {
 
 
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## detail-view
 The `DetailView` is a sidebar component which can be populated by basic information from the joined layer data and the feature which has been clicked (joining via unique identifier `detail-view.UID`). To parse raw data into human readable formats, use the parsing schema for `title`, `sub-title`, and `basic-info[value|alt]` properties.
 
@@ -402,6 +410,7 @@ var detailView = {
 
 `object` - A parsing spec object to dynamically generate text
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## labels
 
 ### labels.data
@@ -428,6 +437,7 @@ var detailView = {
 ### labels.offset
 `array (of integers)` - 
 
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## merge-locations
 `boolean` - 
 
