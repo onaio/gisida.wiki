@@ -509,14 +509,14 @@ var detailView = {
 ```
 
 ### labels.data
-`string (.csv file)` - 
+`string (.csv file)` - path to data file  
 
 ```
 "data": "data/som_region_labels.csv
 ```
 
 ### labels.label
-`string` - 
+`string` - information for the label based on data 
 
 ```
 "label": "<b> {{percent_displaced}}% </b> <br> of {{population}}"
