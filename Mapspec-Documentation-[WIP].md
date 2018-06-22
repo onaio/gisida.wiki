@@ -566,31 +566,31 @@ var detailView = {
 
 [[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## merge-locations
-`boolean` - 
+`boolean` - Whether or not locations are merged
 
 ```
 "merge-locations": true
 ```
 
 ## no-outline
-`boolean` - 
+`boolean` - whether or not there is an outline 
 
 ```
 "no-outline": true
 ```
 
 ## charts
-`boolean` - 
+`boolean` - whether or not charts are part of this layer
 
 ## visible
-`boolean` - 
+`boolean` - changes if the layer is selected or not. If selected, value changes to true, but is false by default  
 
 ```
 "visible": false
 ```
 
 ## credit
-`string` - 
+`string` - Information about the layer
 
 ```
 "credit": "Internal Displacements (1 Jan to 31 December 2017)<br> Updated: March 16th, 2018"
