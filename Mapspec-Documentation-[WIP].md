@@ -324,7 +324,7 @@ var dataParse = {
 }]
 ```
 ### parse-data.key
-`object (of strings)` - 
+`object (of strings)` - keys to convert the input data into the properly formatted parsed data. For example, when the service OTP is passed in, the parsed data will return Outpatient Therapeutic Program due to the key.
 
 ### parse-data.type
 `string (single|multiple)` - 
