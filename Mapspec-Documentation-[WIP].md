@@ -164,7 +164,7 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ```
 
 ### categories.color
-`string|array (of strings)` - 
+`string|array (of strings)` - colors in Hex format, aligning with each different category
 
 ```
 "color": ["#FFDC00", "#FF851B", "#FF4136"]
@@ -178,7 +178,7 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ```
 
 ### categories.label
-`array (of strings)` - 
+`array (of strings)` - labels for the different categories 
 
 ```
 "label": ["Low", "Moderate", "Severe"]
