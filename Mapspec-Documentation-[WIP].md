@@ -537,28 +537,28 @@ var detailView = {
 ```
 
 ### labels.minZoom
-`integer` - 
+`integer` - limit for how far out you can zoom
 
 ```
 "minzoom": 4.5
 ```
 
 ### labels.height
-`integer` - 
+`integer` - vertical size  
 
 ```
 "height": 30
 ```
 
 ### labels.width
-`integer` - 
+`integer` - horizontal size
 
 ```
 "width": 30
 ```
 
 ### labels.offset
-`array (of integers)` - 
+`array (of integers)` - the distance a label is placed from its feature. Measured from the edge of the label to the edge of the feature symbol 
 
 ```
 "offset": [-15, -5]
