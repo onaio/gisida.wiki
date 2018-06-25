@@ -130,6 +130,16 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 ### source.join
 `array` - 
 
+```
+"join": [
+       		"site_id",
+       		"site_id",
+       		"facility_site_id",
+       		"facility_site_id",
+       		"Fixed Site Unique ID"
+       ]
+```
+
 ### source.layer
 `string (for vector layers only)` - The layer ID of the tileset hosted on Mapbox.
 
