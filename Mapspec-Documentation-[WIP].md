@@ -390,14 +390,61 @@ var spec = {
 **(Required)** `string` 
 The property on the MapBox feature (`feature.properties`) which acts as a unique identifier.
 
+```
+"UID": "site_id"
+```
+
 ### detail-view.title
 **(Required)** `string|spec` This populates the title element of the detail view component using the parsing spec.
+
+```
+"title": {
+  "prop": "facility_combined_label",
+  "mustache": "{{{facility_combined_label}}}"
+}
+```
 
 ### detail-view.sub-title
 `string|spec` This populates the sub-title element of the detail view component using the parsing spec.
 
+```
+"sub-title": {
+  "prop": "NU_indicators/facility_type",
+  "mustache": "{{{NU_indicators/facility_type}}}"
+}
+```
+
 ### detail-view.basic-info
 `[spec]` The list of items to populate basic information from joined / feature data.
+
+```
+"basic-info": [{
+  "value": {
+    "prop": ["Longitude", "Latitude"],
+    "join": ", "
+  },
+  "icon": "map-marker",
+  "alt": "GPS coordinates"
+},{
+  "value": {
+    "prop": ["settlement_label", "NU_indicators/district_label", "NU_indicators/region_label"],
+    "join": ", "
+  },
+  "icon": "globe", 
+  "alt": "Site Location"
+},{
+  "value": {
+    "prop": "partner_details/organisation",
+    "mustache": "{{{partner_details/organisation}}}"
+  },
+  "icon": "user",
+  "alt": "Organization"
+},{
+  "value": "NU_indicators/donor",
+  "icon": "user",
+  "alt": "Donor(s)"
+}]
+```
 
 #### detail-view.basic-info.value
 `string|spec` (Required) The text or HTML to be rendered in each `<li>` of the basic-info list using the parsing spec.
