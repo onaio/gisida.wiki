@@ -1,6 +1,8 @@
 **Contents**
 * [Label](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#label)
 * [Type](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#type)
+* [Property](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#property)
+* [Properties](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#properties)
   * [Is Radius Distance](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#is-radius-distance)
   * [Radius Unit](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#radius-unit)
 * [Source](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#source)
@@ -59,8 +61,10 @@
 The layers config tells Gisida how to generate Mabox layers and is an array of key:value where the key is the layer `id` and the value is the actual config.
 
 ```
-"layer-id": {
-	// layer configs
+var layer = {
+    id: 'my-first-layer',
+    label: 'My First Layer!',
+    ...
 }
 ```
 
@@ -68,15 +72,23 @@ The layers config tells Gisida how to generate Mabox layers and is an array of k
 ## label
 `string` - The text displayed in the layer selector and map legends.
 ```
-"my-first-layer": {
-	"label": "My Very First Layer"
-	...
+{
+    "label": "My Very First Layer"
+    ...
 }
 ```
 
 [[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## type
 `string (line|fill|circle|symbol)` - The type of mabox to be generated. (todo - link mapbox layer specs)
+## property
+`string`- The column name of the data to be rendered by the layer
+
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
+## properties
+`array (of strings)`
+
+[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 
 #### is-radius-distance
 `boolean` - For circle layers only, setting to true will handle circle radii as distances rather than data visualization encoding. (Defaults to false)
@@ -147,14 +159,7 @@ __Note - Data loaded for vector layers are stored in system memory, not the Mapb
 `string (for vector layers only)` - The layer URL of the tileset hosted on Mapbox.
 
 [[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
-## property
-`string`- The column name of the data to be rendered by the layer
 
-[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
-## properties
-`array (of strings)`
-
-[[Back To Top]](https://github.com/onaio/gisida/wiki/Mapspec-Documentation-%5BWIP%5D#)
 ## categories
 
 ```
